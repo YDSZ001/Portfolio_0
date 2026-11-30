@@ -76,9 +76,8 @@ h1{font-size:clamp(44px,7.35vw,117px);font-weight:600;line-height:.87;letter-spa
 .art::after{content:"";position:absolute;inset:3.9%;border:1px solid currentColor;opacity:.36;pointer-events:none;z-index:3}
 .art-top{position:absolute;top:7%;left:8%;right:8%;display:flex;justify-content:space-between;border-bottom:1px solid currentColor;padding-bottom:4%;font-size:5.3cqw;letter-spacing:.13em;font-weight:600;z-index:4}
 .art-name{position:absolute;left:8%;top:15%;font-size:17.9cqw;font-weight:600;line-height:.82;letter-spacing:-.065em;z-index:4;white-space:pre-line}
-.art-bio{position:absolute;left:8%;right:8%;top:31%;font-size:6.5cqw;font-weight:600;line-height:1.6;z-index:4}
-.art-bio span{display:block}
-.art-bio + .art-arc{top:54%}
+.art-subtitle{position:absolute;left:8%;right:8%;top:31%;font-size:6.5cqw;font-weight:600;line-height:1.6;z-index:4}
+.art-subtitle + .art-arc{top:54%}
 .art-window{position:absolute;left:16%;top:43%;width:73%;height:49%;overflow:hidden;box-shadow:11px 8px 0 #0e161c24;transform:rotate(-6deg);background:#ede3cd;border:1px solid #20241855;border-radius:7px 7px 0 0}
 .art-window img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .art-index{position:absolute;z-index:3;bottom:6%;left:8%;font-size:5.2cqw;font-weight:600;letter-spacing:.1em;padding:.4em;background:var(--coat)}
@@ -271,8 +270,7 @@ const artwork = {
 };
 const profile = {
   title:'关于我', label:'ABOUT ME', spine:'ABOUT ME', category:'个人介绍', kind:'ABOUT ME',
-  coat:'#253fa1', type:'#f4ebd4', art:'周颖',
-  coverLines:['浙江科技大学','工业设计 · 信息交互方向','大三在读'],
+  coat:'#253fa1', type:'#f4ebd4', art:'Zhou Ying', coverSubtitle:'ABOUT ME',
   paragraphs:[
     '你好，我是周颖，目前就读于浙江科技大学工业设计专业，方向是信息交互，今年大三。',
     '我关注数字产品里的使用体验，尤其是用户第一次打开一个页面时，能不能顺利找到入口、看懂选项，并知道下一步该做什么。我喜欢把一个操作从头走一遍，找出让人犹豫的地方，再从信息层级、操作顺序和界面反馈入手，让流程更容易理解。',
@@ -351,11 +349,7 @@ function buildArt(project, index) {
   const strip = make('div', 'art-top');
   strip.append(make('span', '', 'zhou ying / STUDIO'), make('span', '', '2026'));
   art.append(strip, make('div', 'art-name', project.art));
-  if (project.coverLines) {
-    const bio = make('div', 'art-bio');
-    bio.append(...project.coverLines.map(line => make('span', '', line)));
-    art.append(bio);
-  }
+  if (project.coverSubtitle) art.append(make('div', 'art-subtitle', project.coverSubtitle));
   if (project.image && artwork[project.image]) {
     const window = make('div', 'art-window');
     const image = make('img');
